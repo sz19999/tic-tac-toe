@@ -13,6 +13,17 @@ function Cell() {
 
 // a gameboard object which represents the playing area.
 // the parameters define the size of gameboard.
-function GameBoard(rows = 3, columns = 3) {
+function GameBoard(rows = 3, cols = 3) {
+
+    // create the game board
+    const board = [];
+    for (let i = 0; i < rows; i++) {
+        board[i] = [];
+        for (let j = 0; j < cols; J++) {
+            board[i].push(Cell());
+        }
+    }
+
+    
 
 }
