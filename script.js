@@ -40,6 +40,18 @@ function GameBoard(rows = 3, cols = 3) {
         return board;
     }
 
+    // check if the game board is full
+    function isBoardFull() {
+        for (let i = 0; i < rows; i++) {
+            for (let j = 0; j < cols; j++) {
+                if (board[i][j].getMark() === "") {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     // log board state in the console
     function printBoard() {
         // convert the board from a board that contains cells to a board with marks
@@ -47,7 +59,7 @@ function GameBoard(rows = 3, cols = 3) {
         console.log(boardWithValues);
     }
 
-    return {getBoard, placeMark, printBoard};
+    return {getBoard, placeMark, printBoard, isBoardFull};
 }
 
 // the entity that controls the game flow
@@ -78,12 +90,152 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         board.placeMark(row, col, currentPlayer.mark);
 
         // swap current playing player if a round was played (a mark was placed successfuly)
-        if (currentPlayer.mark !== board.getBoard()[row][col]) {
+        if (currentPlayer.mark === board.getBoard()[row][col].getMark()) {
             currentPlayer = currentPlayer === players[0] ? players[1] : players[0]
         }
 
         // check game board status, if there's a winner or tie
+        let gameStatus = checkBoard(board, players);
+
+        if (gameStatus === 3) {
+            // keep playing
+            return;
+        }
+        else if (gameStatus === 0) {
+            console.log("Tie");
+        }
+        else if (gameStatus === 1) {
+            console.log("Player1 has won!");
+        }
+        else if (gameStatus === 2) {
+            console.log("Player2 has won!");
+        }
+    }
+
+    // check the marks on the board for a winner or a tie
+    function checkBoard(board, players) {
+        const playerOneMark = players[0].mark;
+        const playerTwoMark = players[1].mark;
         
+        const playerOneWon = (
+            checkRows(playerOneMark, board.getBoard()) | 
+            checkCols(playerOneMark, board.getBoard()) | 
+            checkMainDiagonal(playerOneMark, board.getBoard()) | 
+            checkAntiDiagonal(playerOneMark, board.getBoard())
+        );
+
+        const playerTwoWon = (
+            checkRows(playerTwoMark, board.getBoard()) | 
+            checkCols(playerTwoMark, board.getBoard()) | 
+            checkMainDiagonal(playerTwoMark, board.getBoard()) | 
+            checkAntiDiagonal(playerTwoMark, board.getBoard())
+        );
+
+        const isTie = board.isBoardFull();
+
+        if (isTie) {
+            return 0;
+        }
+        else if (playerOneWon) {
+            return 1;
+        }
+        else if (playerTwoWon) {
+            return 2;
+        }
+        else {
+            // continue playing
+            return 3;
+        }
+    }
+
+    // check if a mark repeats itself a whole row
+    function checkRows(mark, board) {
+        const rows = board.length;
+        const cols = board.length.length;
+
+        for (let i = 0; i < rows; i++) {
+            let ctr = 0;
+
+            for (let j = 0; j < cols; j++) {
+                ++ctr;
+
+                if (mark !== board[i][j]) {
+                    break;
+                }
+                
+                if (ctr === 3) {
+                    return true;
+                } 
+            }
+        }
+
+        return false;
+    }
+
+    // check if a mark repeats itself a whole column
+    function checkCols(mark, board) {
+        const rows = board.length;
+        const cols = board.length.length;
+
+        for (let j = 0; j < cols; j++) {
+            let ctr = 0;
+
+            for (let i = 0; i < rows; i++) {
+                ++ctr;
+
+                if (mark !== board[i][j]) {
+                    break;
+                }
+
+                if (ctr === 3) {
+                    return true;
+                } 
+            }
+        }
+
+        return false;
+    }
+
+    // checks if a mark repeats itself on the whole main digonal
+    function checkMainDiagonal(mark, board) {
+        const rows = board.length;
+        const cols = board.length.length;
+
+        let ctr = 0;
+        for (let i = 0, j = 0; i < rows, j < cols; i++, j++) {
+            ++ctr;
+
+            if (mark !== board[i][j]) {
+                break;
+            }
+
+            if (ctr === 3) {
+                return true;
+            } 
+        }
+        
+        return false;
+    }
+
+    // check if a mark repeats itself on the whole anti diagonal
+    function checkAntiDiagonal(mark, board) {
+        const rows = board.length;
+        const cols = board.length.length;
+
+        let ctr = 0;
+        for (let i = 0, j = 0; i < rows, j < cols; i++, j++) {
+            ++ctr;
+
+            if (mark !== board[rows - i][cols - j]) {
+                break;
+            }
+
+            if (ctr === 3) {
+                return true;
+            } 
+        }
+        
+        return false;
     }
 
     // remove later
