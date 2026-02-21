@@ -68,5 +68,19 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         }
     ];
 
-    
+    // player one starts playing
+    const currentPlayingPlayer = players[0];
+
+    // get current playing player
+    function getCurrentPlayer() {
+        return currentPlayingPlayer;
+    }
+
+    // play a round for the provided player
+    function playRound(row, col) {
+        player = getCurrentPlayer();
+
+        
+        
+    }
 }
