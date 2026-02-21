@@ -1,6 +1,6 @@
 // a cell object that represents one tile in the gameboard.
 function Cell() {
-    const value = "";
+    let value = "";
 
     const getMark = () => value;
 
@@ -46,4 +46,27 @@ function GameBoard(rows = 3, cols = 3) {
         const boardWithValues = board.map((row) => row.map((cell) => cell.getMark()));
         console.log(boardWithValues);
     }
+
+    return {getBoard, placeMark, printBoard};
+}
+
+// the entity that controls the game flow
+function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
+
+    // create the gameboard
+    const board = GameBoard();
+    
+    // create the players
+    const players = [
+        {
+            name: playerOneName,
+            mark: 'X'
+        },
+        {
+            name: playerTwoName,
+            mark: 'O'
+        }
+    ];
+
+    
 }
