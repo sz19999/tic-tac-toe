@@ -40,5 +40,10 @@ function GameBoard(rows = 3, cols = 3) {
         return board;
     }
 
-    
+    // log board state in the console
+    function printBoard() {
+        // convert the board from a board that contains cells to a board with marks
+        const boardWithValues = board.map((row) => row.map((cell) => cell.getMark()));
+        console.log(boardWithValues);
+    }
 }
