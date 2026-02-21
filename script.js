@@ -247,4 +247,9 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
     return {playRound, printBoard};
 }
 
+// control the rendering of the game on the page
+function ScreenController() {
+    
+}
+
 const game = GameController();
