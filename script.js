@@ -24,6 +24,21 @@ function GameBoard(rows = 3, cols = 3) {
         }
     }
 
-    
+    // place a player's mark on the gameboard
+    function placeMark(row, col, mark) {
+        const targetCellValue = board[row][col].getMark();
 
+        // abort, if the target cell is occupied
+        if (targetCellValue !== "") return;
+
+        // if the cell is available, place a marker there
+        board[row][col].setMark(mark);
+    };
+
+    // sample current gameboard state
+    function getBoard() {
+        return board;
+    }
+
+    
 }
