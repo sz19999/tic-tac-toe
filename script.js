@@ -54,7 +54,7 @@ function GameBoard(rows = 3, cols = 3) {
 function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
 
     // create the gameboard
-    const board = GameBoard().getBoard();
+    const board = GameBoard();
     
     // create the players
     const players = [
@@ -69,7 +69,7 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
     ];
 
     // player one starts playing by default
-    const currentPlayer = players[0];
+    let currentPlayer = players[0];
 
     // play a round for the provided player
     function playRound(row, col) {
@@ -77,7 +77,21 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         // place current player's mark at given cell
         board.placeMark(row, col, currentPlayer.mark);
 
-        // swap current playing player
-        currentPlayingPlayer = currentPlayingPlayer === players[0] ? players[1] : players[0]
+        // swap current playing player if a round was played (a mark was placed successfuly)
+        if (currentPlayer.mark !== board.getBoard()[row][col]) {
+            currentPlayer = currentPlayer === players[0] ? players[1] : players[0]
+        }
+
+        // check game board status, if there's a winner or tie
+        
     }
+
+    // remove later
+    function printBoard() {
+        return board.printBoard();
+    }
+
+    return {playRound, printBoard};
 }
+
+const game = GameController();
