@@ -97,6 +97,14 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         // check game board status, if there's a winner or tie
         let gameStatus = checkBoard(board, players);
 
+        // if the game has ended show the new game button
+        const newGameBtn = document.querySelector(".new-game");
+        if (gameStatus !== 3) {
+            newGameBtn.style.display = "block";
+            currentPlayer = players[0];
+        }
+
+        // return a msg to render
         if (gameStatus === 3) {
             // keep playing
             return `${currentPlayer.name}'s turn...`;
@@ -254,6 +262,7 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
 
     const heading = document.querySelector("h2");
     const boardDiv = document.querySelector(".container");
+    const newGameBtn = document.querySelector(".new-game");
 
     // render game for the first time
     (function() {
@@ -293,5 +302,18 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         const boardMarks = board.getBoard().map((row) => row.map((cell) => cell.getMark()));
         e.target.textContent = boardMarks[row][col];
     }
+
+    // start a new game
+    newGameBtn.addEventListener("click", (e) => {
+        // hide button
+        e.target.style.display = "none";
+
+        // reset gameboard
+        board.getBoard().forEach((row) => row.forEach((cell) => cell.setMark("")));
+        Array.from(boardDiv.children).forEach((cell) => cell.textContent = "");
+
+        // reset heading
+        heading.textContent = "Player1's turn...";
+    });
 
 })();
