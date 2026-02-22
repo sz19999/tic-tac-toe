@@ -252,7 +252,7 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
     const game = GameController();
     const board = game.board;
 
-    const heading = document.querySelector("h1");
+    const heading = document.querySelector("h2");
     const boardDiv = document.querySelector(".container");
 
     // render game for the first time
