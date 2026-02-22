@@ -99,16 +99,16 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
 
         if (gameStatus === 3) {
             // keep playing
-            return;
+            return `${currentPlayer.name}'s turn...`;
         }
         else if (gameStatus === 0) {
-            console.log("Tie");
+            return "Game has ended! It's a tie!";
         }
         else if (gameStatus === 1) {
-            console.log("Player1 has won!");
+            return "Game has ended! Player1 has won!";
         }
         else if (gameStatus === 2) {
-            console.log("Player2 has won!");
+            return "Game has ended! Player2 has won!";
         }
     }
 
@@ -239,17 +239,59 @@ function GameController(playerOneName = "Player1", playerTwoName = "Player2") {
         return false;
     }
 
-    // remove later
+    // used for printing the board in the console
     function printBoard() {
         return board.printBoard();
     }
 
-    return {playRound, printBoard};
+    return {board, playRound, printBoard};
 }
 
 // control the rendering of the game on the page
-function ScreenController() {
-    
-}
+(function ScreenController() {
+    const game = GameController();
+    const board = game.board;
 
-const game = GameController();
+    const heading = document.querySelector("h1");
+    const boardDiv = document.querySelector(".container");
+
+    // render game for the first time
+    (function() {
+        // render heading
+        heading.textContent = "Player1's turn...";
+
+        // render game board
+        const size = game.board.getBoard().length;
+
+        for (let i = 0; i < size; i++) {
+            for (let j = 0; j < size; j++) {
+                const btn = document.createElement("button");
+
+                btn.setAttribute("row", String(i));
+                btn.setAttribute("col",String(j));
+                btn.classList.add("cell");
+                btn.addEventListener("click", updateScreen);
+
+                boardDiv.appendChild(btn);
+            }
+        }
+    })();
+
+    // handle player's clicks on the board, and update screen accordingly
+    function updateScreen(e) {
+        const row = e.target.getAttribute("row");
+        const col = e.target.getAttribute("col");
+
+        // update gameboard object
+        const newHeadingContent = game.playRound(row, col);
+
+        // then, update the page content:
+        // 1. update heading
+        heading.textContent = newHeadingContent;
+
+        // 2. update the text of the clicked cell
+        const boardMarks = board.getBoard().map((row) => row.map((cell) => cell.getMark()));
+        e.target.textContent = boardMarks[row][col];
+    }
+
+})();
